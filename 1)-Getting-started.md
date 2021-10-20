@@ -2,7 +2,12 @@
 
 To instantiate the `QueryTool`, you can execute the code below:
 ```
-const QueryTool = require(“query-tool”);
+// require
+const QueryTool = require("query-tool");
+const query = new QueryTool();
+
+// import
+import QueryTool from "query-tool";
 const query = new QueryTool();
 ```
 
