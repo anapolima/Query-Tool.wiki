@@ -50,7 +50,7 @@ To start the connection just call the `StartConnection()` method. It will be res
 The call to this method will return an object with the `success` and `error` keys. If the connection is successfully started, `success` will be true, and `error` will be false. Otherwise, `success` will be false and `error` will have the error connection message.
 
 ```
-const connection = query.StartConnection();
+const connection = await query.StartConnection();
 
 {
    success: true,
