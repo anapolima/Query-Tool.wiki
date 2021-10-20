@@ -9,6 +9,9 @@ The three methods return an object with the following keys:
 * `success`: stores a boolean, true if commit, rollback or begin transaction was performed successfully, or false in case of error;
 * `error`: stores the error message obtained during commit, rollback or begin transaction, stores false if the commit, rollback or begin transaction was executed successfully.
 
+Is highly recommended that after using the `BeginTransaction` method there is always a `Commit` or `Rollback`.
+To make inserts, updates and deletes with begin transaction in only one table is recommended to use the `beginTransaction` of the method itself.
+
 ### Practical example
 ```
 const connection = await query.StartConnection();
@@ -97,6 +100,3 @@ const connection = await query.StartConnection();
         console.log(connection);
     }
 ```
-
-Is highly recommended that after using the `BeginTransaction` method there is always a `Commit` or `Rollback`.
-To make inserts, updates and deletes with begin transaction in only one table is recommended to use the `beginTransaction` of the method itself.
