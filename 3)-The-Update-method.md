@@ -25,7 +25,7 @@ See a generic example of this structure:
     columns: {
         columnName: {
             value: “value" || 1,
-            type: “string" || "integer",
+            type: “string" || "number",
         },
     },
     where: {
@@ -49,7 +49,7 @@ const update = {
         columns: {
             age: {
                 value: "21",
-                type: "integer",
+                type: "number",
             },
         },
         where: {
