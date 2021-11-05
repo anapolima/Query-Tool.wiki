@@ -8,7 +8,7 @@ The `Update` method receives as a parameter an object with the following keys:
 * `table`: string with the value of the name of the table in which the update will be made;
 * `columns`: object, each key of this object is the name of the column to be updated, this key in turn will have as value an object with the keys:
   - `value`: storing the new column value, can be numeric or string;
-  - `type`: indicating the new value type, the accepted values for type are string and integer, date, time and boolean values can be passed with both values;
+  - `type`: indicating the new value type, the accepted values for type are _string_ and _number_, date, time and boolean values can be passed with both values;
 * `where`(optional): object. Each key of the where object will be the name of the column that will compose the conditions of the where clause, this key that take the name of the column will be an object containing the following keys:
   * `operator`: string with the name of the operator that will be used. Accepted values: _=, !=,  <, >, <=. >=, is, is not, in, not in, like, ilike, not like, not ilike, between_ and _not between_.
   * `value`: integer, string, or array containing the value the operator references. Pass values as arrays only when making use of the in, between, not in and not between operators.
