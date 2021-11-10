@@ -1,24 +1,24 @@
-# BeginTransaction, Commit and Rollback
+# BeginTransaction, commit and rollback
 
-The `BeginTransaction` method must be used when making insertions, updates or deletes in more than one table.
-`BeginTransaction` is only effective if `Insert`, `Update` and `Delete` called after `BeginTransaction` have their own `beginTransaction` false.
+The `beginTransaction` method must be used when making insertions, updates or deletes in more than one table.
+`beginTransaction` is only effective if `insert`, `update` and `delete` called after `beginTransaction` have their own `beginTransaction` false.
 
- The `Commit` method should be used to commit the changes made by the `Insert`, `Update` or `Delete` methods, while `Rollback` should be used to revert the changes if an error occurs.
+ The `commit` method should be used to commit the changes made by the `insert`, `update` or `delete` methods, while `rollback` should be used to revert the changes if an error occurs.
 
 The three methods return an object with the following keys:
 * `success`: stores a boolean, true if commit, rollback or begin transaction was performed successfully, or false in case of error;
 * `error`: stores the error message obtained during commit, rollback or begin transaction, stores false if the commit, rollback or begin transaction was executed successfully.
 
-Is highly recommended that after using the `BeginTransaction` method there is always a `Commit` or `Rollback`.
+Is highly recommended that after using the `beginTransaction` method there is always a `commit` or `rollback`.
 To make inserts, updates and deletes with begin transaction in only one table is recommended to use the `beginTransaction` of the method itself.
 
 ### Practical example
 ```
-const connection = await query.StartConnection();
+const connection = await query.startConnection();
 
     if (connection.success)
     {
-        query.BeginTransaction()
+        query.beginTransaction()
 
         const tableUsers = {
             beginTransaction: false,
@@ -26,7 +26,7 @@ const connection = await query.StartConnection();
             columns: {
                 age: {
                     value: "25",
-                    type: "integer",
+                    type: "number",
                 },
             },
             where: {
@@ -35,10 +35,9 @@ const connection = await query.StartConnection();
                     value: 132,
                 }
             },
-            logicalOperators: [],
             returning: ["*"],
         }
-        const updateTableUsers = await query.Update(tableUsers);
+        const updateTableUsers = await query.update(tableUsers);
 
         const tableClients = {
             beginTransaction: false,
@@ -46,7 +45,7 @@ const connection = await query.StartConnection();
             columns: {
                 client_age: {
                     value: "32",
-                    type: "integer",
+                    type: "number",
                 },
                 client_name: {
                     value: "Danielle",
@@ -59,22 +58,21 @@ const connection = await query.StartConnection();
                     value: 2,
                 }
             },
-            logicalOperators: [],
             returning: ["*"],
         }
-        const updateTableClients = await query.Update(tableClients);
+        const updateTableClients = await query.update(tableClients);
     
         if (Array.isArray(updateTableUsers.data) && Array.isArray(updateTableClients.data))
         {
             console.table(updateTableUsers.data);
             console.table(updateTableClients.data);
             
-            const commit = await query.Commit();
+            const commit = await query.commit();
             
             if (commit.success)
             {
                 console.log("commit successfully");
-                query.EndPool();
+                query.endConnection();
             }
             else
             {
@@ -83,11 +81,11 @@ const connection = await query.StartConnection();
         }
         else
         {
-            const rollback = await query.Rollback();
+            const rollback = await query.rollback();
             if (rollback.success)
             {
                 console.log("rollback successfully");
-                query.EndPool();
+                query.endConnection;
             }
             else
             {
