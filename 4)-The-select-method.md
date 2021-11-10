@@ -1,8 +1,8 @@
 # Select
-The `Select` method is called to select data in the database. It receives as a parameter an object containing the data to be selected and always return an object with the fields `data` and `error` . The method is asynchronous and its use must be done using async await or promises.
+The `select` method is called to select data in the database. It receives as a parameter an object containing the data to be selected and always return an object with the fields `data` and `error` . The method is asynchronous and its use must be done using async await or promises.
 
 ## Select parameters
-The `Select` method receives as a parameter an object with the following keys:
+The `select` method receives as a parameter an object with the following keys:
 
 * `table`: string with the value of the name of the table on which the select will be made;
 * `columns`: array containing the name of the columns to be selected;
@@ -70,7 +70,7 @@ See a generic example of this structure:
 ```
 
 ### Practical example
-Below is an example of using the `Select` method:
+Below is an example of using the `select` method:
 
 Given the table `users`:
 
@@ -92,20 +92,20 @@ const select = {
     }
 
 // async await
-const selectResult = await query.Select(select);
+const selectResult = await query.select(select);
 
 // promise
-query.Select(select)
+query.select(select)
     .then( (result) => res.send(result.data))
     .catch( (error) => res.send(error));
 ```
 
 ## Select return
-The `Select` method will always return an object with the following keys:
+The `select` method will always return an object with the following keys:
 * `data`: array containing the selection result, if the selection fails, data will be false;
 * `error`: object containing the transaction and passing parameters errors occurred during transaction.
 
-See below the return of the `Select` mede earlier:
+See below the return of the `select` mede earlier:
 ```
 {
   error: {
