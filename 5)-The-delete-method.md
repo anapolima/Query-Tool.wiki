@@ -1,8 +1,8 @@
-# Delete
-The `delete` method is called to delete datas in the database. It receives as a parameter an object containing the data to be deleted and always return an object with the fields `data`, `error` and `success`. The method is asynchronous and its use must be done using async await or promises.
+# deleteFrom
+The `deleteFrom` method is called to delete datas in the database. It receives as a parameter an object containing the data to be deleted and always return an object with the fields `data`, `error` and `success`. The method is asynchronous and its use must be done using async await or promises.
 
-## Delete parameters
-The `delete` method receives as a parameter an object contains the following keys:
+## deleteFrom parameters
+The `deleteFrom` method receives as a parameter an object contains the following keys:
 * `beginTransaction`: boolean, if true, the transaction will be performed using begin transaction, if false, the transaction will not use begin transaction;
 * `table`: string with the value of the name of the table in which the delete will be made;
 * `using`(optional): string with the value of the name of the table that will be used during the deletion;
@@ -33,7 +33,7 @@ See below an generic example of this structure:
 ```
 
 ### Practical example
-Below is an example of using the `delete` method:
+Below is an example of using the `deleteFrom` method:
 ```
 const deleting = {
     beginTransaction: true,
@@ -49,10 +49,10 @@ const deleting = {
 }
 
 // async await
- const deleteResult = await query.delete(deleting);
+ const deleteResult = await query.deleteFrom(deleting);
 
 // promise
-query.delete(deleting)
+query.deleteFrom(deleting)
     .then( (result) => console.log(result.data))
     .catch( (error) => console.log(error.error))
 ```
