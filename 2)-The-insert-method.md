@@ -1,9 +1,9 @@
 # Insert
 
-The `Insert` method must be called to insert new data into the database. It receives as a parameter an object containing the data to be inserted and always return an object with the following fields: `data`, `error` and `success`. The method is asynchronous and its use must be done using async await or promises.
+The `insert` method must be called to insert new data into the database. It receives as a parameter an object containing the data to be inserted and always return an object with the following fields: `data`, `error` and `success`. The method is asynchronous and its use must be done using async await or promises.
 
 ## Insert parameters
-The `Insert` method receives as a parameter an object with the following keys:
+The `insert` method receives as a parameter an object with the following keys:
 * `beginTransaction`: boolean, if true, the transaction will be performed using begin transaction, if false, the transaction will not use begin transaction;
 * `table`: string with the value of the name of the table in which the insertion will be made;
 * `columns`: object. Each key of this object must be the name of a column, and the value of this key must be the value to be inserted in the table;
@@ -23,7 +23,7 @@ See a generic example of this structure:
 ```
 
 ### Practical example
-Below is an example of using the `Insert` method:
+Below is an example of using the `insert` method:
 ```
 const insert = {
         beginTransaction: true,
@@ -36,10 +36,10 @@ const insert = {
     };
 
 // async await
-const insertResult = await query.Insert(insert);
+const insertResult = await query.insert(insert);
 
 // promise
-query.Insert(insert)
+query.insert(insert)
     .then( (result) => console.log(result.data))
     .catch( (error) => console.log(error));
 
