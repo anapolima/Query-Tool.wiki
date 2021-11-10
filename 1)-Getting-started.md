@@ -12,7 +12,7 @@ const query = new QueryTool();
 ```
 
 # Settings
-To use the `QueryTool`, you must specify how to connect to the database. To do that, you need to send to the `Config` method an object containing the informations about the connection to be established. The only required field is the `method`, that must have the value client, in case of a client connection, or pool, in case of a pooled connection.
+To use the `QueryTool`, you must specify how to connect to the database. To do that, you need to send to the `config` method an object containing the informations about the connection to be established. The only required field is the `method`, that must have the value client, in case of a client connection, or pool, in case of a pooled connection.
 
 
 ## Setting up a Client connection
@@ -27,7 +27,7 @@ const config = {
     password: "secretpassword!!"
 }
 
-query.Config(config);
+query.config(config);
 ```
 For more configuration options, check [this link](https://node-postgres.com/api/client). All options available in it are also valid on QueryTool.
 
@@ -46,16 +46,16 @@ const config = {
     connectionTimeoutMillis: 2000,
 }
 
-query.Config(config);
+query.config(config);
 ```
 For more configuration options, check [this link](https://node-postgres.com/api/pool). All options available in it are also valid on QueryTool. 
 
 # Starting the connection
-To start the connection just call the `StartConnection()` method. It will be responsible to make the connection as specified during setup.
+To start the connection just call the `startConnection()` method. It will be responsible to make the connection as specified during setup.
 The call to this method will return an object with the `success` and `error` keys. If the connection is successfully started, `success` will be true, and `error` will be false. Otherwise, `success` will be false and `error` will have the error connection message.
 
 ```
-const connection = await query.StartConnection();
+const connection = await query.startConnection();
 
 {
    success: true,
