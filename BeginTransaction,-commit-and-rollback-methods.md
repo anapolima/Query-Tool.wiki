@@ -1,9 +1,9 @@
 # BeginTransaction, commit and rollback
 
 The `beginTransaction` method must be used when making insertions, updates or deletes in more than one table.
-`beginTransaction` is only effective if `insert`, `update` and `delete` called after `beginTransaction` have their own `beginTransaction` false.
+`beginTransaction` is only effective if `insert`, `update` and `deleteFrom` called after `beginTransaction` have their own `beginTransaction` false.
 
- The `commit` method should be used to commit the changes made by the `insert`, `update` or `delete` methods, while `rollback` should be used to revert the changes if an error occurs.
+ The `commit` method should be used to commit the changes made by the `insert`, `update` or `deleteFrom` methods, while `rollback` should be used to revert the changes if an error occurs.
 
 The three methods return an object with the following keys:
 * `success`: stores a boolean, true if commit, rollback or begin transaction was performed successfully, or false in case of error;
