@@ -1,8 +1,8 @@
 # Update
-The `Update` method is called to update datas in the database. It receives as a parameter an object containing the data to be updated and always return an object with the fields `data`, `error` and `success`. The method is asynchronous and its use must be done using async await or promises.
+The `update` method is called to update datas in the database. It receives as a parameter an object containing the data to be updated and always return an object with the fields `data`, `error` and `success`. The method is asynchronous and its use must be done using async await or promises.
 
 ## Update parameters
-The `Update` method receives as a parameter an object with the following keys:
+The `update` method receives as a parameter an object with the following keys:
 
 * `beginTransaction`: boolean, if true, the transaction will be performed using begin transaction, if false, the transaction will not use begin transaction;
 * `table`: string with the value of the name of the table in which the update will be made;
@@ -41,7 +41,7 @@ See a generic example of this structure:
 ```
 
 ### Practical example
-Below is an example of using the `Update` method:
+Below is an example of using the `update` method:
 ```
 const update = {
         beginTransaction: true,
@@ -63,10 +63,10 @@ const update = {
     }
 
 // async await
-const updateResult = await query.Update(update);
+const updateResult = await query.update(update);
 
 // promise
-query.Update(update)
+query.update(update)
     .then( (result) => console.log(result.data))
     .catch( (error) => console.log(error));
 
