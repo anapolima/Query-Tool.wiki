@@ -85,7 +85,7 @@ const connection = await query.startConnection();
             if (rollback.success)
             {
                 console.log("rollback successfully");
-                query.endConnection;
+                query.endConnection();
             }
             else
             {
